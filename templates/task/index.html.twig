@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes tâches{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Todo List</h1>
+        <a href="{{ path('task_new') }}" class="btn btn-primary">+ Nouvelle tâche</a>
+    </div>
+
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <a class="nav-link active" data-bs-toggle="tab" href="#active">Tâche(s) en cours</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#done">Tâche(s) Terminée(s)</a>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane active" id="active">
+            <div class="row">
+                {% for task in activeTasks %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card" style="background-color: #e8f4fd;">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ task.title }}</h5>
+                                <p class="card-text">{{ task.description }}</p>
+                                <small>Créé le {{ task.createdAt|date('d/m/Y H:i') }}
+                                    {% if task.updatedAt %}
+                                        - Modifié le {{ task.updatedAt|date('d/m/Y H:i') }}
+                                    {% endif %}
+                                </small>
+                                <div class="mt-2">
+                                    <a href="{{ path('task_edit', {id: task.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                                    <a href="{{ path('task_done', {id: task.id}) }}" class="btn btn-sm btn-success">Terminer</a>
+                                    <form action="{{ path('task_delete', {id: task.id}) }}" method="POST"
+                                          style="display:inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ task.id) }}">
+                                        <button class="btn btn-sm btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Aucune tâche en cours.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="tab-pane" id="done">
+            <div class="row">
+                {% for task in doneTasks %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card" style="background-color: #e8fde8;">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ task.title }}</h5>
+                                <p class="card-text">{{ task.description }}</p>
+                                <small>{{ task.createdAt|date('d/m/Y H:i') }}</small>
+                                <div class="mt-2">
+                                    <form action="{{ path('task_delete', {id: task.id}) }}" method="POST"
+                                          style="display:inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ task.id) }}">
+                                        <button class="btn btn-sm btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Aucune tâche terminée.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

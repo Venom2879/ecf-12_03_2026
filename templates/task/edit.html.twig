@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la tâche{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h1 class="mb-4">Modifier la tâche</h1>
+
+            {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_row(form.title) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.description) }}
+                {{ form_widget(form.description, {'attr': {'rows': 3, 'style': 'width: 100%'}}) }}
+                {{ form_errors(form.description) }}
+            </div>
+            <div class="mb-3">
+                {{ form_row(form.status) }}
+            </div>
+            <button type="submit" class="btn btn-warning">Modifier</button>
+            <a href="{{ path('task_index') }}" class="btn btn-secondary">Annuler</a>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
